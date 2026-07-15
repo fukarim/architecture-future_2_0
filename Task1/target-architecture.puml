@@ -1,0 +1,90 @@
+@startuml
+title Будущее 2.0 — целевая архитектура через год (C4, уровень контейнеров)
+
+top to bottom direction
+skinparam dpi 150
+skinparam shadowing false
+skinparam linetype polyline
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #52606D
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 55
+
+actor "Бизнес-пользователь\n/ аналитик" as analyst
+actor "Оператор клиники\n/ врач" as clinician
+actor "Команда нового бизнеса\n(фарма / электроника)" as partnerActor
+
+rectangle "Облачный ландшафт «Будущее 2.0»" as cloud #F7FAFC {
+  package "Каналы и управление доступом" #EBF8FF {
+    rectangle "Корпоративный IAM\nSSO, MFA, RBAC/ABAC" as iam #2B6CB0
+    rectangle "Портал самообслуживания\nPower BI + Dremio" as portal #3182CE
+    rectangle "Каталог данных\nDataHub: поиск, владельцы, lineage" as catalog #63B3ED
+
+    iam -[hidden]right-> portal
+    portal -[hidden]right-> catalog
+  }
+
+  package "Доменные контейнеры" #FFFAF0 {
+    rectangle "Клинические сервисы\nзапись, расписание, услуги\n+ собственная БД" as clinic #DD6B20
+    database "Медицинское хранилище\nкарты, истории, снимки,\nрезультаты исследований\n[Restricted container]" as medical #C05621
+    rectangle "ИИ-платформа\nPython / MLOps\n+ model store" as ai #9F7AEA
+    rectangle "Финтех-сервисы\nGo / Java + своя БД" as fintech #D69E2E
+    rectangle "Корпоративные сервисы\nHR, инвентарь, финансы\n+ своя БД" as corp #ED8936
+    rectangle "Партнёрский домен\nадаптеры фармы / оборудования\n+ своя БД\n[Container]" as partners #F6AD55
+
+    clinic -[hidden]right-> medical
+    medical -[hidden]right-> ai
+    ai -[hidden]right-> fintech
+    fintech -[hidden]right-> corp
+    corp -[hidden]right-> partners
+  }
+
+  package "Платформа данных и интеграций" #F0FFF4 {
+    rectangle "API Gateway + события\nREST + Kafka" as integration #68D391
+    rectangle "Оркестрация и обработка\nAirflow + Spark/dbt" as pipeline #48BB78
+    database "Data Lakehouse\nS3 + Parquet + Iceberg/Nessie\nraw → trusted → marts\n[Container]" as lake #2F855A
+    rectangle "SQL / семантический слой\nDremio" as query #38A169
+    rectangle "Безопасность и мониторинг\nаудит, метрики, ключи" as security #276749
+
+    integration -[hidden]right-> pipeline
+    pipeline -[hidden]right-> lake
+    lake -[hidden]right-> query
+    query -[hidden]right-> security
+  }
+
+  package "Переходный legacy-контур" #EDF2F7 {
+    rectangle "PowerBuilder + DWH\nSQL Server 2008\nтолько поддержка и миграция\n[Legacy container]" as legacy #A0AEC0
+  }
+}
+
+analyst --> portal : S1. Самообслуживание\nи быстрые отчёты
+portal --> catalog : Ищет данные
+portal --> query : Выполняет запросы
+iam --> portal : S4. Контроль доступа
+
+clinician --> clinic : Работает с пациентом
+clinic --> medical : Карта и исследования
+clinic <--> integration : S2. Независимые API / события
+integration <--> ai : Запрос и результат
+ai --> medical : Минимально нужные данные
+
+fintech --> integration : API / события
+partners --> integration : API / события
+partnerActor --> partners : S3. Подключает новый бизнес
+
+clinic --> pipeline : Операционные данные\nбез медкарт и исследований
+fintech --> pipeline : Финансовые данные
+corp --> pipeline : HR / инвентарь / финансы
+partners --> pipeline : Данные партнёров
+legacy --> pipeline : CDC на период миграции
+pipeline --> lake : Очистка и публикация
+pipeline --> catalog : Метаданные и lineage
+lake --> query : Подготовленные витрины
+
+security ..> integration : аудит
+security ..> lake : шифрование и backup
+
+@enduml

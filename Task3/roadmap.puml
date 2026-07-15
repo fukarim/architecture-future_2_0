@@ -1,0 +1,45 @@
+@startgantt
+title Технический роадмап «Будущее 2.0» — 12 месяцев
+
+skinparam dpi 180
+Project starts 2026-08-01
+printscale monthly
+
+[Облачный landing zone, IAM, IaC] starts 2026-08-01
+[Облачный landing zone, IAM, IaC] ends 2026-09-30
+[Домены, владельцы, политики и контракты] starts 2026-08-01
+[Домены, владельцы, политики и контракты] ends 2026-09-30
+[Инвентаризация DWH и запрещённых медданных] starts 2026-08-01
+[Инвентаризация DWH и запрещённых медданных] ends 2026-09-15
+[Промежуточное состояние согласовано] happens at 2026-09-30
+
+[CDC-пилот из DWH] starts 2026-09-01
+[CDC-пилот из DWH] ends 2026-11-30
+[Lakehouse MVP: S3, Iceberg, Dremio] starts 2026-10-01
+[Lakehouse MVP: S3, Iceberg, Dremio] ends 2026-12-31
+[DataHub, lineage и quality checks] starts 2026-10-01
+[DataHub, lineage и quality checks] ends 2026-12-31
+[Первые KPI быстрее 30 минут] happens at 2026-12-31
+
+[Data products: clinic ops, fintech, corporate] starts 2027-01-01
+[Data products: clinic ops, fintech, corporate] ends 2027-04-30
+[Портал MVP и перенос Power BI-моделей] starts 2027-01-01
+[Портал MVP и перенос Power BI-моделей] ends 2027-03-31
+[API/event-шаблон нового партнёра] starts 2027-02-01
+[API/event-шаблон нового партнёра] ends 2027-04-30
+[Портал доступен пилотным пользователям] happens at 2027-03-31
+
+[Подключение фармы и оборудования] starts 2027-04-01
+[Подключение фармы и оборудования] ends 2027-06-30
+[Нагрузочные, security и DR-тесты] starts 2027-04-01
+[Нагрузочные, security и DR-тесты] ends 2027-06-30
+[Обучение и onboarding аналитиков] starts 2027-04-01
+[Обучение и onboarding аналитиков] ends 2027-06-30
+
+[Production rollout портала] starts 2027-06-01
+[Production rollout портала] ends 2027-07-31
+[Вывод перенесённых ETL и PowerBuilder-функций] starts 2027-06-01
+[Вывод перенесённых ETL и PowerBuilder-функций] ends 2027-07-31
+[Финальное состояние через год] happens at 2027-07-31
+
+@endgantt

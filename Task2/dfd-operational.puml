@@ -1,0 +1,42 @@
+@startuml dfd-operational
+title Будущее 2.0: операционные междоменные потоки
+
+left to right direction
+skinparam dpi 150
+skinparam shadowing false
+skinparam linetype polyline
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 55
+skinparam ranksep 65
+
+actor "Врач / оператор" as doctor
+actor "Новый партнёр\n(фарма / оборудование)" as extPartner
+
+rectangle "P1. Customer & Consent\nпрофиль, согласия,\nцели обработки" as customer #BEE3F8
+rectangle "P2. Clinical Operations\nзапись, услуги,\nмедицинский процесс" as clinical #FBD38D
+rectangle "API Gateway + Event Bus\nREST / Kafka " as bus #CBD5E0
+rectangle "P3. Medical AI\ninference и версии моделей" as ai #D6BCFA
+rectangle "P4. Fintech & Banking\nсчета, кредиты, операции" as fintech #FAF089
+rectangle "P6. Partner Integration\nадаптеры фармы / оборудования" as partner #C6F6D5
+
+database "D3. Restricted Medical Store\nкарты, истории, снимки,\nрезультаты исследований" as medicalStore #FC8181
+database "D4. AI Model Store\nмодели и метрики" as aiStore
+
+doctor --> clinical : запись / оказание услуги
+clinical <--> customer : профиль / согласие
+fintech <--> customer : профиль / согласие
+
+clinical --> bus : S2. запрос AI\n+ ссылка на исследование
+bus --> ai : авторизованный запрос
+ai --> medicalStore : минимально нужные данные
+ai --> aiStore : версия модели / метрики
+ai --> bus : результат + версия модели
+bus --> clinical : рекомендация врачу
+
+fintech <--> bus : S3. API / события\nнового финтех-сервиса
+extPartner --> bus : S4. версионированный\nAPI / событие
+bus --> partner : внутренний контракт
+
+@enduml

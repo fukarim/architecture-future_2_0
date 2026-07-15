@@ -1,0 +1,71 @@
+@startuml
+title Автоматизация IaaS-развёртывания портала «Будущее 2.0»
+
+top to bottom direction
+skinparam dpi 150
+skinparam shadowing false
+skinparam linetype polyline
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 55
+skinparam ranksep 55
+
+actor "DevOps-инженер" as devops
+actor "Пользователь" as user
+rectangle "Git-репозиторий\nmain.tf / variables.tf / outputs.tf / tfvars\n<<Terraform>>" as git #BEE3F8
+rectangle "Terraform CLI\ninit → plan → apply\n<<Terraform>>" as tf #3182CE
+
+package "Yandex Cloud — инфраструктура под управлением Terraform" as yc #EBF8FF {
+  rectangle "External Network Load Balancer\nTCP 80 → 8080\n<<Terraform>>" as nlb #63B3ED
+
+  package "VPC Network 10.20.0.0/16  <<Terraform>>" as vpc #90CDF4 {
+    package "Public subnet 10.20.0.0/24" as publicSubnet #C6F6D5 {
+      rectangle "Security Group\nSSH only from admin CIDR" as bastionSg #68D391
+      rectangle "Bastion VM\n2 vCPU / 2 GB\npublic NAT" as bastion #48BB78
+      bastionSg -[hidden]right-> bastion
+    }
+
+    package "Private subnet 10.20.10.0/24" as privateSubnet #F0FFF4 {
+      rectangle "Portal Security Group\n8080 for NLB; SSH from bastion" as portalSg #68D391
+      rectangle "Portal VM 1\n2 vCPU / 4 GB\nno public IP" as vm1 #38A169
+      rectangle "Portal VM 2\n2 vCPU / 4 GB\nno public IP" as vm2 #38A169
+      database "2 × boot disk\n20 GB SSD" as boot #2F855A
+      database "2 × data disk\n50 GB HDD" as data #276749
+
+      portalSg -[hidden]right-> vm1
+      vm1 -[hidden]right-> vm2
+      vm2 -[hidden]right-> boot
+      boot -[hidden]right-> data
+    }
+
+    rectangle "Private route table\n0.0.0.0/0 → NAT" as route #9AE6B4
+    rectangle "Managed NAT Gateway\noutbound only" as nat #48BB78
+  }
+}
+
+rectangle "Вручную после apply\n• заменить значения tfvars и настроить credentials\n• DNS и TLS-сертификат\n• установить Dremio/DataHub/агенты\n• подключить backup и эксплуатационный мониторинг\n<<Manual>>" as manual #E2E8F0
+
+devops --> git : изменяет код
+git --> tf : конфигурация HCL
+tf --> yc : создаёт через API
+user --> nlb : HTTP / HTTPS после TLS
+nlb --> vm1 : TCP 8080
+nlb --> vm2 : TCP 8080
+bastionSg ..> bastion : фильтрует
+bastion --> vm1 : SSH по private IP
+bastion --> vm2 : SSH по private IP
+portalSg ..> vm1 : фильтрует
+portalSg ..> vm2 : фильтрует
+vm1 --> boot
+vm2 --> boot
+vm1 --> data
+vm2 --> data
+vm1 --> route : outbound
+vm2 --> route : outbound
+route --> nat
+devops --> manual : application-level настройка
+
+
+@enduml

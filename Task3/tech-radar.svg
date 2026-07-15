@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" viewBox="0 0 1700 900">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #1a202c; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #4a5568; }
+      .quad { font: 700 16px Arial, sans-serif; fill: #2d3748; }
+      .ring { font: 700 13px Arial, sans-serif; fill: #4a5568; }
+      .legend-title { font: 700 17px Arial, sans-serif; fill: #1a202c; }
+      .legend { font: 13px Arial, sans-serif; fill: #2d3748; }
+      .small { font: 12px Arial, sans-serif; fill: #4a5568; }
+      .num { font: 700 12px Arial, sans-serif; fill: white; text-anchor: middle; dominant-baseline: central; }
+      .line { stroke: #718096; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1700" height="900" fill="#ffffff"/>
+  <text x="60" y="48" class="title">Технологический радар «Будущее 2.0» — горизонт 1 год</text>
+  <text x="60" y="75" class="subtitle">Кольца: Adopt → Trial → Assess → Hold. Номера раскрыты в таблице tech-radar.md.</text>
+
+  <!-- Rings -->
+  <circle cx="470" cy="465" r="360" fill="#FFF5F5" stroke="#E53E3E" stroke-width="2"/>
+  <circle cx="470" cy="465" r="280" fill="#FFFBEB" stroke="#D69E2E" stroke-width="2"/>
+  <circle cx="470" cy="465" r="190" fill="#EBF8FF" stroke="#3182CE" stroke-width="2"/>
+  <circle cx="470" cy="465" r="100" fill="#F0FFF4" stroke="#38A169" stroke-width="2"/>
+  <line x1="110" y1="465" x2="830" y2="465" class="line"/>
+  <line x1="470" y1="105" x2="470" y2="825" class="line"/>
+
+  <text x="480" y="385" class="ring">ADOPT</text>
+  <text x="480" y="295" class="ring">TRIAL</text>
+  <text x="480" y="205" class="ring">ASSESS</text>
+  <text x="480" y="125" class="ring">HOLD</text>
+
+  <text x="145" y="135" class="quad">Языки и фреймворки</text>
+  <text x="635" y="135" class="quad">Платформы данных</text>
+  <text x="145" y="805" class="quad">Инструменты</text>
+  <text x="690" y="805" class="quad">Методы</text>
+
+  <!-- Adopt -->
+  <g fill="#2F855A">
+    <circle cx="420" cy="420" r="14"/><text x="420" y="420" class="num">1</text>
+    <circle cx="445" cy="390" r="14"/><text x="445" y="390" class="num">2</text>
+    <circle cx="420" cy="515" r="14"/><text x="420" y="515" class="num">3</text>
+    <circle cx="525" cy="425" r="14"/><text x="525" y="425" class="num">4</text>
+  </g>
+
+  <!-- Trial -->
+  <g fill="#2B6CB0">
+    <circle cx="570" cy="355" r="14"/><text x="570" y="355" class="num">5</text>
+    <circle cx="610" cy="420" r="14"/><text x="610" y="420" class="num">6</text>
+    <circle cx="545" cy="330" r="14"/><text x="545" y="330" class="num">7</text>
+    <circle cx="360" cy="540" r="14"/><text x="360" y="540" class="num">8</text>
+    <circle cx="325" cy="510" r="14"/><text x="325" y="510" class="num">9</text>
+    <circle cx="360" cy="585" r="14"/><text x="360" y="585" class="num">10</text>
+    <circle cx="330" cy="560" r="14"/><text x="330" y="560" class="num">11</text>
+    <circle cx="560" cy="540" r="14"/><text x="560" y="540" class="num">12</text>
+    <circle cx="590" cy="580" r="14"/><text x="590" y="580" class="num">13</text>
+    <circle cx="520" cy="610" r="14"/><text x="520" y="610" class="num">14</text>
+  </g>
+
+  <!-- Assess -->
+  <g fill="#B7791F">
+    <circle cx="665" cy="330" r="14"/><text x="665" y="330" class="num">15</text>
+    <circle cx="250" cy="600" r="14"/><text x="250" y="600" class="num">16</text>
+    <circle cx="700" cy="420" r="14"/><text x="700" y="420" class="num">17</text>
+  </g>
+
+  <!-- Hold -->
+  <g fill="#C53030">
+    <circle cx="700" cy="270" r="14"/><text x="700" y="270" class="num">18</text>
+    <circle cx="250" cy="220" r="14"/><text x="250" y="220" class="num">19</text>
+    <circle cx="210" cy="690" r="14"/><text x="210" y="690" class="num">20</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="875" y="105" width="770" height="720" rx="12" fill="#F7FAFC" stroke="#CBD5E0"/>
+  <text x="910" y="145" class="legend-title">Языки и фреймворки</text>
+  <text x="910" y="174" class="legend">1 Python — Adopt · AI и data pipelines</text>
+  <text x="910" y="198" class="legend">2 Go + Java — Adopt · финтех</text>
+  <text x="910" y="222" class="legend">19 PowerBuilder — Hold · только legacy</text>
+
+  <text x="910" y="266" class="legend-title">Платформы данных</text>
+  <text x="910" y="295" class="legend">4 PostgreSQL — Adopt · доменные БД</text>
+  <text x="910" y="319" class="legend">5 Yandex Cloud IaaS — Trial · изолированные среды</text>
+  <text x="910" y="343" class="legend">6 S3 + Parquet + Iceberg — Trial · Lakehouse</text>
+  <text x="910" y="367" class="legend">7 Dremio — Trial · SQL/self-service</text>
+  <text x="910" y="391" class="legend">15 Managed containers — Assess · дальнейший scale</text>
+  <text x="910" y="415" class="legend">17 Managed MLOps — Assess · модели AI</text>
+  <text x="910" y="439" class="legend">18 SQL Server 2008 — Hold · выводить</text>
+
+  <text x="910" y="483" class="legend-title">Инструменты</text>
+  <text x="910" y="512" class="legend">3 Power BI — Adopt · визуализация через Dremio</text>
+  <text x="910" y="536" class="legend">8 Terraform — Trial · IaC</text>
+  <text x="910" y="560" class="legend">9 Airflow — Trial · оркестрация</text>
+  <text x="910" y="584" class="legend">10 Kafka + Schema Registry — Trial · события</text>
+  <text x="910" y="608" class="legend">11 DataHub — Trial · каталог/lineage</text>
+  <text x="910" y="632" class="legend">16 OpenTelemetry + Prometheus — Assess · SLO</text>
+  <text x="910" y="656" class="legend">20 Apache Camel как ESB — Hold · только legacy</text>
+
+  <text x="910" y="700" class="legend-title">Методы</text>
+  <text x="910" y="729" class="legend">12 Data Mesh — Trial · автономия доменов</text>
+  <text x="910" y="753" class="legend">13 Data Product / Contract — Trial · новые бизнесы</text>
+  <text x="910" y="777" class="legend">14 CDC — Trial · миграция без простоя</text>
+
+  <circle cx="1240" cy="850" r="8" fill="#2F855A"/><text x="1255" y="855" class="small">Adopt</text>
+  <circle cx="1320" cy="850" r="8" fill="#2B6CB0"/><text x="1335" y="855" class="small">Trial</text>
+  <circle cx="1395" cy="850" r="8" fill="#B7791F"/><text x="1410" y="855" class="small">Assess</text>
+  <circle cx="1485" cy="850" r="8" fill="#C53030"/><text x="1500" y="855" class="small">Hold</text>
+</svg>

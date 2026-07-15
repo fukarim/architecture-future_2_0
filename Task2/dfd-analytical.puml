@@ -1,0 +1,44 @@
+@startuml dfd-analytical
+title Будущее 2.0: публикация data products и self-service
+
+top to bottom direction
+skinparam dpi 150
+skinparam shadowing false
+skinparam linetype polyline
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 45
+skinparam ranksep 60
+
+database "D1. Customer DB\nпрофиль и consent" as customerDb
+database "D2. Clinical DB\nзапись, услуги,\nагрегаты по клиникам" as clinicalDb
+database "D5. Fintech DB\nбанковские данные" as fintechDb
+database "D6. Corporate DB\nHR / инвентарь / финансы" as corpDb
+database "D7. Partner DB\nтовары / телеметрия" as partnerDb
+database "D3. Restricted Medical Store\nкарты, истории, снимки,\nрезультаты исследований" as medicalStore #FC8181
+
+rectangle "P7. Data Platform\nCDC / batch / stream\nquality checks + masking" as platform #9AE6B4
+database "D8. Data Lakehouse\nraw → trusted → marts\nS3 + Iceberg/Nessie" as lake #68D391
+database "D9. Data Catalog\nDataHub: owner, schema,\nSLA, lineage" as catalog #63B3ED
+actor "Сотрудник / аналитик" as user
+
+customerDb -[hidden]right-> clinicalDb
+clinicalDb -[hidden]right-> fintechDb
+fintechDb -[hidden]right-> corpDb
+corpDb -[hidden]right-> partnerDb
+partnerDb -[hidden]right-> medicalStore
+
+customerDb --> platform : CDC: разрешённый профиль
+clinicalDb --> platform : CDC: операционный\ndata product
+fintechDb --> platform : CDC/batch: финансовый\ndata product
+corpDb --> platform : batch: корпоративный\ndata product
+partnerDb --> platform : stream/batch: партнёрский\ndata product
+
+platform --> lake : проверка схемы и качества,\nмаскирование, публикация
+platform --> catalog : метаданные, owner, SLA, lineage
+lake --> user : S1. разрешённые данные отчёта
+catalog --> user : S1. карточка data product
+user --> platform : SQL / параметры отчёта
+
+@enduml
